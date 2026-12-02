@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Machine Help - B&W4 RU</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:#111;
+    font-family:Segoe UI,sans-serif;
+    color:white;
+}
+
+header{
+    background:#000;
+    border-bottom:3px solid #caa66b;
+    text-align:center;
+    padding:18px;
+}
+
+header h1{
+    margin:0;
+    color:#caa66b;
+}
+
+header p{
+    margin:8px 0 0 0;
+    color:#ddd;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:15px;
+}
+
+.menu-btn{
+    width:100%;
+    padding:18px;
+    margin-bottom:12px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    background:#222;
+    color:white;
+    text-align:left;
+    cursor:pointer;
+    border:1px solid #444;
+}
+
+.menu-btn:hover{
+    background:#2e2e2e;
+}
+
+.page{
+    display:none;
+}
+
+.card{
+    background:#1d1d1d;
+    border-radius:12px;
+    padding:16px;
+    margin-bottom:15px;
+    border:1px solid #333;
+}
+
+.card img{
+    width:100%;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+.back{
+    background:#caa66b;
+    color:black;
+    border:none;
+    padding:10px 16px;
+    border-radius:8px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+h2{
+    color:#caa66b;
+}
+
+ul{
+    line-height:1.8;
+}
+
+.notice{
+    background:#412c02;
+    border-left:4px solid orange;
+    padding:12px;
+    border-radius:6px;
+    margin-top:10px;
+}
+
+</style>
+
+<script>
+
+function openPage(id){
+
+    document.getElementById('home').style.display='none';
+
+    document.querySelectorAll('.page').forEach(function(page){
+        page.style.display='none';
+    });
+
+    document.getElementById(id).style.display='block';
+}
+
+function goHome(){
+
+    document.querySelectorAll('.page').forEach(function(page){
+        page.style.display='none';
+    });
+
+    document.getElementById('home').style.display='block';
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+    <h1>☕ Machine Help</h1>
+    <p>B&W4 RU Quick Support</p>
+</header>
+
+<div class="container">
+
+<div id="home">
+
+<button class="menu-btn" onclick="openPage('cleaning')">
+🧼 Cleaning
+</button>
+
+<button class="menu-btn" onclick="openPage('milk')">
+🥛 Milk Issues
+</button>
+
+<button class="menu-btn" onclick="openPage('hopper')">
+☕ Bean Hopper
+</button>
+
+<button class="menu-btn" onclick="openPage('grounds')">
+🗑 Grounds Drawer
+</button>
+
+<button class="menu-btn" onclick="openPage('leaks')">
+💧 Leaks
+</button>
+
+<button class="menu-btn" onclick="openPage('fridge')">
+🧊 Fridge
+</button>
+
+<button class="menu-btn" onclick="openPage('errors')">
+⚠ Error Messages
+</button>
+
+<button class="menu-btn" onclick="openPage('messages')">
+❓ Finding Fault Messages
+</button>
+
+</div>
+
+<!-- CLEANING -->
+
+<div id="cleaning" class="page">
+
+<button class="back" onclick="goHome()">← Back</button>
+
+<div class="card">
+
+<h2>Cleaning Won't Start</h2>
+
+<img src="CSR-captioned.jpg">
+
+<p><strong>If Cold Start Rinse is shown:</strong></p>
+
+<ul>
+<li>Press Boiler Flush</li>
+<li>Wait for completion</li>
+<li>Wait approximately 20 minutes</li>
+<li>Start cleaning again</li>
+</ul>
+
+<div class="notice">
+IMPORTANT: Manual Rinse is NOT the same as Cold Start Rinse / Boiler Flush.
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Error During Cleaning</h2>
+
+<img src="Error during cleaning clipped.png">
+
+<img src="RU milk tube setup.png">
+
+<ul>
+<li>Milk container empty</li>
+<li>Tubes reach bottom of container</li>
+<li>Suction hull fitted</li>
+<li>Suction hull clipped to sensor</li>
+<li>Hull fitted in correct tube</li>
+</ul>
+
+<p><strong>Run a new clean cycle and allow it to complete.</strong></p>
+
+</div>
+
+</div>
+
+<!-- MILK -->
+
+<div id="milk" class="page">
+
+<button class="back" onclick="goHome()">← Back</button>
+
+<div class="card">
+
+<h2>Milk Product Temperature Too High</h2>
+
+<img src="Milk prod temp too high.png">
+
+<img src="RU milk tube setup.png">
+
+<p>
+The machine attempted to draw milk
+but pulled air instead.
+</p>
+
+<ul>
+<li>Check milk is present</li>
+<li>Check tubes reach bottom</li>
+<li>Check suction hull fitted</li>
+<li>Check clip and sensor setup</li>
+<li>Check correct tube is being used</li>
+</ul>
+
+<p><strong>Run a drink test.</strong></p>
+
+</div>
+
+<div class="card">
+
+<h2>Milk Not Foaming</h2>
+
+<p>Try a nozzle from another machine.</p>
+
+<p>If issue clears, replace nozzle.</p>
+
+</div>
+
+</div>
+
+<!-- HOPPER -->
+
+<div id="hopper" class="page">
+
+<button class="back" onclick="goHome()">← Back</button>
+
+<div class="card">
+
+<h2>Bean Hopper Empty</h2>
+
+<img src="Bean hopper empty.png">
+
+<ul>
+<li>Remove hopper</li>
+<li>Remove beans from grinder top</li>
+<li>Clean hopper</li>
+<li>Refit hopper</li>
+<li>Test machine</li>
+</ul>
+
+<p>
+Still faulty?
+</p>
+
+<p>
+Try a hopper from another machine.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Bean Hopper Missing</h2>
+
+<img src="Bean hopper missing.png">
+
+<p>
+Try a hopper from another machine.
+</p>
+
+<p>
+If issue clears, replace hopper.
+</p>
+
+<p>
+If issue remains, engineer visit required.
+</p>
+
+</div>
+
+</div>
+
+<!-- GROUNDS -->
+
+<div id="grounds" class="page">
+
+<button class="back" onclick="goHome()">← Back</button>
+
+<div class="card">
+
+<h2>Grounds Drawer Missing</h2>
+
+<img src="Grounds drawer missing.png">
+
+<p>
+Try another grounds drawer.
+</p>
+
+<p>
+If issue clears, replace grounds drawer.
+</p>
+
+<p>
+If issue remains, engineer visit required.
+</p>
+
+<img src="Grounds drawer sensor ok.png">
+
+</div>
+
+</div>
+
+<!-- LEAKS -->
+
+<div id="leaks" class="page">
+
+<button class="back" onclick="goHome()">← Back</button>
+
+<div class="card">
+
+<h2>Leak Guidance</h2>
+
+<p>
+Leak troubleshooting content
+to be added.
+</p>
+
+</div>
+
+</div>
+
+<!-- FRIDGE -->
+
+<div id="fridge" class="page">
+
+<button class="back" onclick="goHome()">← Back</button>
+
+<div class="card">
+
+<h2>Fridge Too Warm / Milk Freezing</h2>
+
+<img src="RU fridge setting.png">
+
+<p>
+Thermostat should be approximately
+at the 3-4 o'clock position.
+</p>
+
+</div>
+
+</div>
+
+<!-- ERRORS -->
+
+<div id="errors" class="page">
+
+<button class="back" onclick="goHome()">← Back</button>
+
+<div class="card">
+
+<h2>Error Messages</h2>
+
+<ul>
+<li>Cold Start Rinse</li>
+<li>Error During Cleaning</li>
+<li>Bean Hopper Empty</li>
+<li>Bean Hopper Missing</li>
+<li>Grounds Drawer Missing</li>
+<li>Milk Product Temperature Too High</li>
+</ul>
+
+</div>
+
+</div>
+
+<!-- MESSAGE FINDER -->
+
+<div id="messages" class="page">
+
+<button class="back" onclick="goHome()">← Back</button>
+
+<div class="card">
+
+<h2>Finding Messages</h2>
+
+<img src="Sreen warning icons.png">
+
+<p>
+Press the blue Information button.
+</p>
+
+<p>
+Open Events.
+</p>
+
+<p>
+Select the active warning and then
+return here to find guidance.
+</p>
+
+</div>
+
+<div class="card">
+
+<img src="User dashboard.png">
+
+<p>
+Fault messages and system information
+can also be found through the menus.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
