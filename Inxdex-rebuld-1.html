@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>McDonald's Coffee Machine Help</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #111;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: white;
+}
+
+header {
+    background: #000;
+    border-bottom: 3px solid #caa66b;
+    text-align: center;
+    padding: 18px;
+}
+
+header h1 {
+    margin: 0;
+    color: #caa66b;
+    font-size: 1.65rem;
+}
+
+header p {
+    margin: 8px 0 0;
+    color: #ddd;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 15px;
+}
+
+.page {
+    display: none;
+}
+
+.menu-btn,
+.back {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.menu-btn {
+    width: 100%;
+    padding: 18px;
+    margin-bottom: 12px;
+    font-size: 18px;
+    border-radius: 12px;
+    background: #222;
+    color: white;
+    text-align: left;
+    border: 1px solid #444;
+}
+
+.menu-btn:hover,
+.menu-btn:focus {
+    background: #2e2e2e;
+    outline: 2px solid #caa66b;
+    outline-offset: 2px;
+}
+
+.back {
+    background: #caa66b;
+    color: #000;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.back:hover,
+.back:focus {
+    background: #dfbd84;
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+.card,
+.selection-card {
+    background: #1d1d1d;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 15px;
+    border: 1px solid #333;
+}
+
+.card img,
+.selection-card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+    display: block;
+}
+
+.selection-card {
+    cursor: pointer;
+    padding: 15px;
+}
+
+.selection-card:hover,
+.selection-card:focus {
+    background: #282828;
+    outline: 2px solid #caa66b;
+    outline-offset: 2px;
+}
+
+.selection-card h2 {
+    margin: 15px 0 5px;
+    text-align: center;
+}
+
+h2 {
+    color: #caa66b;
+}
+
+ul {
+    line-height: 1.8;
+    padding-left: 24px;
+}
+
+.notice {
+    background: #412c02;
+    border-left: 4px solid orange;
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+
+.engineer {
+    background: #3a1515;
+    border-left-color: #e85c5c;
+}
+
+.placeholder {
+    color: #ddd;
+}
+
+details {
+    margin-top: 14px;
+    padding: 12px;
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 8px;
+}
+
+summary {
+    cursor: pointer;
+    color: #caa66b;
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+
+    header {
+        padding: 15px 12px;
+    }
+
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    .container {
+        padding: 12px;
+    }
+
+    .menu-btn {
+        padding: 16px;
+    }
+}
+
+</style>
+
+<script>
+
+function openPage(id) {
+
+    const target = document.getElementById(id);
+
+    if (!target) {
+        console.error("Page not found:", id);
+        return;
+    }
+
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.style.display = "none";
+    });
+
+    target.style.display = "block";
+
+    window.scrollTo(0, 0);
+}
+
+function goHome() {
+    openPage("home");
+}
+
+window.addEventListener("DOMContentLoaded", function() {
+    goHome();
+});
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>☕ McDonald's Coffee Machine Help</h1>
+
+    <p>What do you need help with?</p>
+
+</header>
+
+<div class="container">
+
+
+<!-- HOME / MAIN FAULT MENU -->
+
+<div id="home" class="page">
+
+    <button class="menu-btn" onclick="openPage('cleaning')">
+        🧼 Cleaning Issues
+    </button>
+
+    <button class="menu-btn" onclick="openPage('milk')">
+        🥛 Milk Issues
+    </button>
+
+    <button class="menu-btn" onclick="openPage('fridge')">
+        🧊 Fridge Issues
+    </button>
+
+    <button class="menu-btn" onclick="openPage('errors')">
+        ⚠ Error Messages
+    </button>
+
+    <button class="menu-btn" onclick="openPage('hopper')">
+        ☕ Bean Hopper
+    </button>
+
+    <button class="menu-btn" onclick="openPage('grounds')">
+        🗑 Grounds Drawer
+    </button>
+
+    <button class="menu-btn" onclick="openPage('leaks')">
+        💧 Leaks
+    </button>
+
+    <button class="menu-btn" onclick="openPage('messages')">
+        ❓ Finding Fault Messages
+    </button>
+
+</div>
+
+
+<!-- CLEANING: SELECT FRIDGE TYPE -->
+
+<div id="cleaning" class="page">
+
+    <button class="back" onclick="goHome()">
+        ← Main Menu
+    </button>
+
+    <div class="card">
+
+        <h2>Select Fridge Type</h2>
+
+        <p>Select the fridge setup that matches the machine.</p>
+
+    </div>
+
+    <div
+        class="selection-card"
+        role="button"
+        tabindex="0"
+        onclick="openPage('clean_ru')"
+        onkeydown="if(event.key==='Enter'||event.key===' '){openPage('clean_ru')}">
+
+        <img
+            src="B&amp;W4-RU Full pic.jpg"
+            alt="RU fridge directly underneath the coffee machine">
+
+        <h2>RU Fridge</h2>
+
+    </div>
+
+    <div
+        class="selection-card"
+        role="button"
+        tabindex="0"
+        onclick="openPage('clean_fosters')"
+        onkeydown="if(event.key==='Enter'||event.key===' '){openPage('clean_fosters')}">
+
+        <img
+            src="Fosters fridge.jpg"
+            alt="Fosters undercounter fridge">
+
+        <h2>Fosters Undercounter Fridge</h2>
+
+    </div>
+
+    <div
+        class="selection-card"
+        role="button"
+        tabindex="0"
+        onclick="openPage('clean_side')"
+        onkeydown="if(event.key==='Enter'||event.key===' '){openPage('clean_side')}">
+
+        <img
+            src="B&amp;W4 CTM Twin Tower.png"
+            alt="Side fridge setup">
+
+        <h2>Side Fridge</h2>
+
+    </div>
+
+</div>
+
+
+<!-- CLEANING: RU FRIDGE -->
+
+<div id="clean_ru" class="page">
+
+    <button class="back" onclick="openPage('cleaning')">
+        ← Fridge Types
+    </button>
+
+    <div class="card">
+
+        <h2>RU Fridge</h2>
+
+        <button class="menu-btn" onclick="openPage('clean_wont_start')">
+            Clean Won't Start
+        </button>
+
+        <button class="menu-btn" onclick="openPage('clean_wont_complete')">
+            Clean Won't Complete
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- CLEANING: FOSTERS FRIDGE -->
+
+<div id="clean_fosters" class="page">
+
+    <button class="back" onclick="openPage('cleaning')">
+        ← Fridge Types
+    </button>
+
+    <div class="card">
+
+        <h2>Fosters Undercounter Fridge</h2>
+
+        <button class="menu-btn" onclick="openPage('clean_wont_start')">
+            Clean Won't Start
+        </button>
+
+        <button class="menu-btn" onclick="openPage('clean_wont_complete')">
+            Clean Won't Complete
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- CLEANING: SIDE FRIDGE -->
+
+<div id="clean_side" class="page">
+
+    <button class="back" onclick="openPage('cleaning')">
+        ← Fridge Types
+    </button>
+
+    <div class="card">
+
+        <h2>Side Fridge</h2>
+
+        <button class="menu-btn" onclick="openPage('clean_wont_start')">
+            Clean Won't Start
+        </button>
+
+        <button class="menu-btn" onclick="openPage('clean_wont_complete')">
+            Clean Won't Complete
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- CLEAN WON'T START -->
+
+<div id="clean_wont_start" class="page">
+
+    <button class="back" onclick="openPage('cleaning')">
+        ← Cleaning Issues
+    </button>
+
+    <div class="card">
+
+        <h2>Cold Start Rinse</h2>
+
+        <img
+            src="CSR-captioned.jpg"
+            alt="Cold Start Rinse screen guidance">
+
+        <p><strong>If Cold Start Rinse is shown:</strong></p>
+
+        <ul>
+            <li>Press Boiler Flush</li>
+            <li>Wait for completion</li>
+            <li>Wait approximately 20 minutes</li>
+            <li>Start cleaning again</li>
+        </ul>
+
+        <div class="notice">
+
+            <strong>Important:</strong>
+
+            Manual Rinse is not the same as Cold Start Rinse / Boiler Flush.
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Cleaning Tablets Not Recognised</h2>
+
+        <img
+            src="cleaning keys.jpg"
+            alt="Cleaning keys used by the machine">
+
+        <ul>
+            <li>Try a cleaning key from another machine</li>
+            <li>Attempt the cleaning cycle again</li>
+        </ul>
+
+        <p>
+            <strong>If the cleaning cycle starts:</strong>
+            order a replacement cleaning key.
+        </p>
+
+        <div class="notice engineer">
+
+            <strong>Requires Engineer Attendance</strong>
+
+            <br>
+
+            If the issue remains with a known working key,
+            please book the call via eTech.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CLEAN WON'T COMPLETE -->
+
+<div id="clean_wont_complete" class="page">
+
+    <button class="back" onclick="openPage('cleaning')">
+        ← Cleaning Issues
+    </button>
+
+    <div class="card">
+
+        <h2>Error During Cleaning</h2>
+
+        <img
+            src="Error during cleaning clipped.png"
+            alt="Error During Cleaning message">
+
+        <img
+            src="RU milk tube setup.png"
+            alt="RU milk tube setup">
+
+        <ul>
+            <li>Check the milk container is not empty</li>
+            <li>Check the tubes reach the bottom of the container</li>
+            <li>Check the suction hull is fitted</li>
+            <li>Check the suction hull is clipped to the sensor</li>
+            <li>Check the hull is fitted in the correct tube</li>
+        </ul>
+
+        <p>
+            <strong>
+                Run a new clean cycle and allow it to complete.
+            </strong>
+        </p>
+
+        <p>
+            <strong>
+                If the cleaning cycle completes, the fault is resolved.
+            </strong>
+        </p>
+
+        <div class="notice engineer">
+
+            <strong>Requires Engineer Attendance</strong>
+
+            <br>
+
+            If cleaning fails again, please book the call via eTech.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MILK ISSUES -->
+
+<div id="milk" class="page">
+
+    <button class="back" onclick="goHome()">
+        ← Main Menu
+    </button>
+
+    <div class="card">
+
+        <h2>Milk Product Temperature Too High</h2>
+
+        <img
+            src="Milk prod temp too high.png"
+            alt="Milk Product Temperature Too High message">
+
+        <img
+            src="RU milk tube setup.png"
+            alt="RU milk tube setup">
+
+        <p>
+            The machine attempted to draw milk but pulled air instead.
+        </p>
+
+        <ul>
+            <li>Check milk is present</li>
+            <li>Check tubes reach the bottom</li>
+            <li>Check the suction hull is fitted</li>
+            <li>Check the clip and sensor setup</li>
+            <li>Check the correct tube is being used</li>
+        </ul>
+
+        <p><strong>Run a drink test.</strong></p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Milk Not Foaming</h2>
+
+        <p>Try a nozzle from another machine.</p>
+
+        <p>If the issue clears, replace the nozzle.</p>
+
+    </div>
+
+</div>
+
+
+<!-- FRIDGE ISSUES -->
+
+<div id="fridge" class="page">
+
+    <button class="back" onclick="goHome()">
+        ← Main Menu
+    </button>
+
+    <div class="card">
+
+        <h2>Fridge Too Warm / Milk Freezing</h2>
+
+        <img
+            src="RU fridge setting.png"
+            alt="RU fridge thermostat setting">
+
+        <p>
+            Thermostat should be approximately at the
+            3–4 o'clock position.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ERROR MESSAGES MENU -->
+
+<div id="errors" class="page">
+
+    <button class="back" onclick="goHome()">
+        ← Main Menu
+    </button>
+
+    <div class="card">
+
+        <h2>Error Messages</h2>
+
+        <p>Select the message shown on the machine.</p>
+
+    </div>
+
+    <button class="menu-btn" onclick="openPage('cleaning_temp_high')">
+        Cleaning Temperature Too High
+    </button>
+
+    <button class="menu-btn" onclick="openPage('waterflow_error')">
+        Waterflow Error
+    </button>
+
+    <button class="menu-btn" onclick="openPage('clean_wont_start')">
+        Cold Start Rinse
+    </button>
+
+    <button class="menu-btn" onclick="openPage('clean_wont_complete')">
+        Error During Cleaning
+    </button>
+
+    <button class="menu-btn" onclick="openPage('hopper')">
+        Bean Hopper Empty / Missing
+    </button>
+
+    <button class="menu-btn" onclick="openPage('grounds')">
+        Grounds Drawer Missing
+    </button>
+
+    <button class="menu-btn" onclick="openPage('milk')">
+        Milk Product Temperature Too High
+    </button>
+
+</div>
+
+
+<!-- CLEANING TEMPERATURE TOO HIGH -->
+
+<div id="cleaning_temp_high" class="page">
+
+    <button class="back" onclick="openPage('errors')">
+        ← Error Messages
+    </button>
+
+    <div class="card">
+
+        <h2>Cleaning Temperature Too High</h2>
+
+        <p>
+            This route still needs its approved fridge-specific checks.
+        </p>
+
+        <button class="menu-btn" onclick="openPage('cleaning')">
+            Continue to Cleaning Issues
+        </button>
+
+        <details>
+
+            <summary>Why am I seeing this?</summary>
+
+            <p>
+                The machine has drawn air rather than water or cleaning
+                solution through the fridge tube. Steam intended to heat
+                liquid in the hydro module can then heat the temperature
+                NTC directly, generating a high-temperature error.
+            </p>
+
+        </details>
+
+    </div>
+
+</div>
+
+
+<!-- WATERFLOW ERROR -->
+
+<div id="waterflow_error" class="page">
+
+    <button class="back" onclick="openPage('errors')">
+        ← Error Messages
+    </button>
+
+    <div class="card">
+
+        <h2>Waterflow Error</h2>
+
+        <p>
+            If all machines have this fault, site should check the water
+            supply before booking the call.
+        </p>
+
+        <div class="notice engineer">
+
+            <strong>Requires Engineer Attendance</strong>
+
+            <br>
+
+            Please book the call via eTech.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- BEAN HOPPER -->
+
+<div id="hopper" class="page">
+
+    <button class="back" onclick="goHome()">
+        ← Main Menu
+    </button>
+
+    <div class="card">
+
+        <h2>Bean Hopper Empty</h2>
+
+        <img
+            src="Bean hopper empty.png"
+            alt="Bean Hopper Empty message">
+
+        <ul>
+            <li>Remove the hopper</li>
+            <li>Remove beans from the grinder top</li>
+            <li>Clean the hopper</li>
+            <li>Refit the hopper</li>
+            <li>Test the machine</li>
+        </ul>
+
+        <p>
+            If the fault remains, try a hopper from another machine.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Bean Hopper Missing</h2>
+
+        <img
+            src="Bean hopper missing.png"
+            alt="Bean Hopper Missing message">
+
+        <p>Try a hopper from another machine.</p>
+
+        <p>If the issue clears, replace the hopper.</p>
+
+        <div class="notice engineer">
+
+            <strong>Requires Engineer Attendance</strong>
+
+            <br>
+
+            If the issue remains, please book the call via eTech.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- GROUNDS DRAWER -->
+
+<div id="grounds" class="page">
+
+    <button class="back" onclick="goHome()">
+        ← Main Menu
+    </button>
+
+    <div class="card">
+
+        <h2>Grounds Drawer Missing</h2>
+
+        <img
+            src="Grounds drawer missing.png"
+            alt="Grounds Drawer Missing message">
+
+        <p>Try another grounds drawer.</p>
+
+        <p>If the issue clears, replace the grounds drawer.</p>
+
+        <img
+            src="Grounds drawer sensor ok.png"
+            alt="Correct grounds drawer sensor position">
+
+        <div class="notice engineer">
+
+            <strong>Requires Engineer Attendance</strong>
+
+            <br>
+
+            If the issue remains, please book the call via eTech.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LEAKS -->
+
+<div id="leaks" class="page">
+
+    <button class="back" onclick="goHome()">
+        ← Main Menu
+    </button>
+
+    <div class="card">
+
+        <h2>Leak Guidance</h2>
+
+        <p class="placeholder">
+            Leak troubleshooting content is still to be added.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- FINDING FAULT MESSAGES -->
+
+<div id="messages" class="page">
+
+    <button class="back" onclick="goHome()">
+        ← Main Menu
+    </button>
+
+    <div class="card">
+
+        <h2>Finding Messages</h2>
+
+        <img
+            src="Sreen warning icons.png"
+            alt="Machine warning icons">
+
+        <p>Press the blue Information button.</p>
+
+        <p>Open Events.</p>
+
+        <p>
+            Select the active warning, then return here to find guidance.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <img
+            src="User dashboard.png"
+            alt="Machine user dashboard">
+
+        <p>
+            Fault messages and system information can also be found
+            through the menus.
+        </p>
+
+    </div>
+
+</div>
+
+
+</div>
+
+</body>
+
+</html>
