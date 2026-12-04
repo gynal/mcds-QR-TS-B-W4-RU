@@ -237,27 +237,195 @@ function goHome(){
 
 <div id="cleaning" class="page">
 
-<button class="back" onclick="openPage('mainmenu')">← Back</button>
+<button class="back" onclick="openPage('mainmenu')">
+← Back
+</button>
 
 <div class="card">
-<h2>Cleaning Guidance</h2>
-<p>Content to be completed.</p>
+<h2>Select Fridge Type</h2>
+<p>Select the fridge setup that matches your machine.</p>
+</div>
+
+<div class="machine-card" onclick="openPage('clean_ru')">
+<img src="B&W4-RU Full pic.jpg">
+<h2>RU Fridge</h2>
+</div>
+
+<div class="machine-card" onclick="openPage('clean_fosters')">
+<img src="Fosters fridge.jpg">
+<h2>Fosters Undercounter Fridge</h2>
+</div>
+
+<div class="machine-card" onclick="openPage('clean_side')">
+<img src="B&W4 CTM Twin Tower.png">
+<h2>Side Fridge</h2>
 </div>
 
 </div>
 
-<!-- MILK -->
 
-<div id="milk" class="page">
+<!-- RU FRIDGE -->
 
-<button class="back" onclick="openPage('mainmenu')">← Back</button>
+<div id="clean_ru" class="page">
+
+<button class="back" onclick="openPage('cleaning')">
+← Back
+</button>
 
 <div class="card">
-<h2>Milk Issues</h2>
-<p>Content to be completed.</p>
+<h2>RU Fridge</h2>
+
+<button class="menu-btn" onclick="openPage('clean_wont_start')">
+Clean Won't Start
+</button>
+
+<button class="menu-btn" onclick="openPage('clean_wont_complete')">
+Clean Won't Complete
+</button>
+
 </div>
 
 </div>
+
+
+<!-- FOSTERS FRIDGE -->
+
+<div id="clean_fosters" class="page">
+
+<button class="back" onclick="openPage('cleaning')">
+← Back
+</button>
+
+<div class="card">
+<h2>Fosters Undercounter Fridge</h2>
+
+<button class="menu-btn" onclick="openPage('clean_wont_start')">
+Clean Won't Start
+</button>
+
+<button class="menu-btn" onclick="openPage('clean_wont_complete')">
+Clean Won't Complete
+</button>
+
+</div>
+
+</div>
+
+
+<!-- SIDE FRIDGE -->
+
+<div id="clean_side" class="page">
+
+<button class="back" onclick="openPage('cleaning')">
+← Back
+</button>
+
+<div class="card">
+<h2>Side Fridge</h2>
+
+<button class="menu-btn" onclick="openPage('clean_wont_start')">
+Clean Won't Start
+</button>
+
+<button class="menu-btn" onclick="openPage('clean_wont_complete')">
+Clean Won't Complete
+</button>
+
+</div>
+
+</div>
+
+
+<!-- CLEAN WONT START -->
+
+<div id="clean_wont_start" class="page">
+
+<button class="back" onclick="openPage('cleaning')">
+← Back
+</button>
+
+<div class="card">
+
+<h2>Clean Won't Start</h2>
+
+<img src="CSR-captioned.jpg">
+
+<p><strong>If Cold Start Rinse is shown:</strong></p>
+
+<ul>
+<li>Press Boiler Flush</li>
+<li>Wait for completion</li>
+<li>Wait approximately 20 minutes</li>
+<li>Start cleaning again</li>
+</ul>
+
+<div class="notice">
+IMPORTANT: Manual Rinse is NOT the same as Cold Start Rinse / Boiler Flush.
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>Cleaning Tablets Not Recognised</h2>
+
+<img src="cleaning keys.jpg">
+
+<ul>
+<li>Try a cleaning key from another machine</li>
+<li>Attempt the cleaning cycle again</li>
+</ul>
+
+<p><strong>If the cleaning cycle starts:</strong></p>
+
+<p>Order a replacement cleaning key.</p>
+
+<div class="notice">
+If the issue remains with a known working key, engineer attendance is required.
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CLEAN WONT COMPLETE -->
+
+<div id="clean_wont_complete" class="page">
+
+<button class="back" onclick="openPage('cleaning')">
+← Back
+</button>
+
+<div class="card">
+
+<h2>Error During Cleaning</h2>
+
+<img src="Error during cleaning clipped.png">
+
+<img src="RU milk tube setup.png">
+
+<ul>
+<li>Milk container empty</li>
+<li>Tubes reach bottom of container</li>
+<li>Suction hull fitted</li>
+<li>Suction hull clipped to sensor</li>
+<li>Hull fitted in correct tube</li>
+</ul>
+
+<p><strong>Run a new clean cycle and allow it to complete.</strong></p>
+
+<p><strong>If the cleaning cycle completes, the fault is resolved.</strong></p>
+
+<div class="notice">
+
+If cleaning fails again, engineer attendance is required.
+
+Please book the call via eTech.
+
+</div>
+
 
 <!-- HOPPER -->
 

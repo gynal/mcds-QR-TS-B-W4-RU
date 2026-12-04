@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>McDonald's Coffee Machine Help</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:#111;
+    font-family:Segoe UI,sans-serif;
+    color:white;
+}
+
+header{
+    background:#000;
+    border-bottom:3px solid #caa66b;
+    text-align:center;
+    padding:18px;
+}
+
+header h1{
+    margin:0;
+    color:#caa66b;
+}
+
+header p{
+    margin:8px 0 0 0;
+    color:#ddd;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:15px;
+}
+
+.menu-btn{
+    width:100%;
+    padding:18px;
+    margin-bottom:12px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    background:#222;
+    color:white;
+    text-align:left;
+    cursor:pointer;
+    border:1px solid #444;
+}
+
+.menu-btn:hover{
+    background:#2e2e2e;
+}
+
+.machine-card{
+    background:#1d1d1d;
+    border-radius:12px;
+    padding:15px;
+    margin-bottom:20px;
+    border:1px solid #333;
+    cursor:pointer;
+}
+
+.machine-card img{
+    width:100%;
+    border-radius:10px;
+    display:block;
+}
+
+.machine-card h2{
+    margin:15px 0 5px;
+    text-align:center;
+    color:#caa66b;
+}
+
+.page{
+    display:none;
+}
+
+.card{
+    background:#1d1d1d;
+    border-radius:12px;
+    padding:16px;
+    margin-bottom:15px;
+    border:1px solid #333;
+}
+
+.card img{
+    width:100%;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+.back{
+    background:#caa66b;
+    color:black;
+    border:none;
+    padding:10px 16px;
+    border-radius:8px;
+    font-weight:bold;
+    margin-bottom:15px;
+    cursor:pointer;
+}
+
+h2{
+    color:#caa66b;
+}
+
+ul{
+    line-height:1.8;
+}
+
+.notice{
+    background:#412c02;
+    border-left:4px solid orange;
+    padding:12px;
+    border-radius:6px;
+    margin-top:10px;
+}
+
+.small-text{
+    text-align:center;
+    color:#ccc;
+}
+
+</style>
+
+<script>
+
+function openPage(id){
+
+    document.getElementById('home').style.display='none';
+
+    document.querySelectorAll('.page').forEach(function(page){
+        page.style.display='none';
+    });
+
+    document.getElementById(id).style.display='block';
+}
+
+function goHome(){
+
+    document.querySelectorAll('.page').forEach(function(page){
+        page.style.display='none';
+    });
+
+    document.getElementById('home').style.display='block';
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+    <h1>☕ McDonald's Coffee Machine Help</h1>
+    <p>Select your machine to begin</p>
+</header>
+
+<div class="container">
+
+<!-- MACHINE SELECT -->
+
+<div id="home">
+
+    <div class="machine-card" onclick="openPage('mainmenu')">
+        <img src="B&W4-RU (old bean hopper).png" alt="B&W4-CTM1-RU">
+        <h2>B&W4-CTM1-RU</h2>
+    </div>
+
+    <div class="machine-card" onclick="openPage('mainmenu')">
+        <img src="B&W4 CTM-UT.png" alt="B&W4-CTM1-UT">
+        <h2>B&W4-CTM1-UT</h2>
+    </div>
+
+    <div class="machine-card" onclick="openPage('mainmenu')">
+        <img src="B&W4 CTM Twin Tower.png" alt="B&W4-CTM1-RL">
+        <h2>B&W4-CTM1-RL</h2>
+    </div>
+
+    <p class="small-text">
+        Not sure? Select the machine that looks most like yours.
+    </p>
+
+</div>
+
+<!-- MAIN MENU -->
+
+<div id="mainmenu" class="page">
+
+    <button class="back" onclick="goHome()">← Change Machine</button>
+
+    <button class="menu-btn" onclick="openPage('cleaning')">
+        🧼 Cleaning
+    </button>
+
+    <button class="menu-btn" onclick="openPage('milk')">
+        🥛 Milk Issues
+    </button>
+
+    <button class="menu-btn" onclick="openPage('hopper')">
+        ☕ Bean Hopper
+    </button>
+
+    <button class="menu-btn" onclick="openPage('grounds')">
+        🗑 Grounds Drawer
+    </button>
+
+    <button class="menu-btn" onclick="openPage('leaks')">
+        💧 Leaks
+    </button>
+
+    <button class="menu-btn" onclick="openPage('fridge')">
+        🧊 Fridge
+    </button>
+
+    <button class="menu-btn" onclick="openPage('errors')">
+        ⚠ Error Messages
+    </button>
+
+    <button class="menu-btn" onclick="openPage('messages')">
+        ❓ Finding Fault Messages
+    </button>
+
+</div>
+
+<!-- CLEANING -->
+
+<div id="cleaning" class="page">
+
+<button class="back" onclick="openPage('mainmenu')">← Back</button>
+
+<div class="card">
+<h2>Cleaning Guidance</h2>
+<p>Content to be completed.</p>
+</div>
+
+</div>
+
+<!-- MILK -->
+
+<div id="milk" class="page">
+
+<button class="back" onclick="openPage('mainmenu')">← Back</button>
+
+<div class="card">
+<h2>Milk Issues</h2>
+<p>Content to be completed.</p>
+</div>
+
+</div>
+
+<!-- HOPPER -->
+
+<div id="hopper" class="page">
+
+<button class="back" onclick="openPage('mainmenu')">← Back</button>
+
+<div class="card">
+<h2>Bean Hopper</h2>
+<p>Content to be completed.</p>
+</div>
+
+</div>
+
+<!-- GROUNDS -->
+
+<div id="grounds" class="page">
+
+<button class="back" onclick="openPage('mainmenu')">← Back</button>
+
+<div class="card">
+<h2>Grounds Drawer</h2>
+<p>Content to be completed.</p>
+</div>
+
+</div>
+
+<!-- LEAKS -->
+
+<div id="leaks" class="page">
+
+<button class="back" onclick="openPage('mainmenu')">← Back</button>
+
+<div class="card">
+<h2>Leaks</h2>
+<p>Content to be completed.</p>
+</div>
+
+</div>
+
+<!-- FRIDGE -->
+
+<div id="fridge" class="page">
+
+<button class="back" onclick="openPage('mainmenu')">← Back</button>
+
+<div class="card">
+<h2>Fridge</h2>
+<p>Content to be completed.</p>
+</div>
+
+</div>
+
+<!-- ERRORS -->
+
+<div id="errors" class="page">
+
+<button class="back" onclick="openPage('mainmenu')">← Back</button>
+
+<div class="card">
+<h2>Error Messages</h2>
+<p>Content to be completed.</p>
+</div>
+
+</div>
+
+<!-- MESSAGE FINDER -->
+
+<div id="messages" class="page">
+
+<button class="back" onclick="openPage('mainmenu')">← Back</button>
+
+<div class="card">
+<h2>Finding Fault Messages</h2>
+<p>Content to be completed.</p>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
